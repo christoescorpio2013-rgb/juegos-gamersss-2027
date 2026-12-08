@@ -206,7 +206,7 @@
         </div>
     </footer>
 
-    <!-- MODAL DE DESCARGA (SOLO BOTÓN "DESCARGAR AHORA") -->
+    <!-- MODAL DE DESCARGA -->
     <div id="modalDescarga" onclick="cerrarSiEsFondo(event, 'modalDescarga')" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-[#111726] border border-slate-700 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="relative h-48 bg-slate-900">
@@ -269,7 +269,7 @@
     </div>
 
     <script>
-        // Deja downloadUrl vacío ("") hasta que me pases el link o archivo .torrent de cada juego
+        // Solo "Forza Horizon 5 Deluxe" tiene el enlace asignado
         const juegos = [
             {
                 id: 1,
@@ -325,16 +325,16 @@
             },
             {
                 id: 5,
-                titulo: "Forza Horizon 5 Premium",
-                keywords: "forza horizon 5 carrerras autos",
+                titulo: "Forza Horizon 5 Deluxe",
+                keywords: "forza horizon 5 deluxe carreras autos torrent",
                 genero: "Carreras",
                 peso: "112 GB",
                 idioma: "Español / Multi",
                 idiomaCorto: "Español",
-                desc: "Carreras en mundo abierto por desiertos, selvas y carreteras de México.",
+                desc: "Carreras en mundo abierto por desiertos, selvas y carreteras de México. Descarga vía torrent.",
                 img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg",
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg",
-                downloadUrl: ""
+                downloadUrl: "https://madiashare.com/downloads?d=d8c7708e4ulmp1hejcw"
             },
             {
                 id: 6,
@@ -500,7 +500,7 @@
             if (juegoSeleccionado.downloadUrl && juegoSeleccionado.downloadUrl.trim() !== '') {
                 window.open(juegoSeleccionado.downloadUrl, '_blank', 'noopener,noreferrer');
                 cerrarModal('modalDescarga');
-                mostrarToast(`Abriendo descarga de ${juegoSeleccionado.titulo}...`);
+                mostrarToast(`Abriendo enlace torrent de ${juegoSeleccionado.titulo}...`);
             } else {
                 cerrarModal('modalDescarga');
                 mostrarToast(`Sin enlace asignado aún para "${juegoSeleccionado.titulo}".`);
