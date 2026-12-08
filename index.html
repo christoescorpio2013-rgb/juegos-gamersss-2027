@@ -1,6 +1,4 @@
 
-
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -98,12 +96,8 @@
                 transform: translateY(-12px) translateX(0);
                 opacity: 0;
             }
-            12% {
-                opacity: 0.9;
-            }
-            88% {
-                opacity: 0.85;
-            }
+            12% { opacity: 0.9; }
+            88% { opacity: 0.85; }
             100% {
                 transform: translateY(105vh) translateX(10px);
                 opacity: 0;
@@ -207,12 +201,12 @@
     <!-- FOOTER -->
     <footer class="bg-[#0e131f] border-t border-slate-800 py-6 mt-12">
         <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <span>© 2027 <strong class="text-white">JUEGOS GAMER 2027</strong>. Catálogo de demostración.</span>
+            <span>© 2027 <strong class="text-white">JUEGOS GAMER 2027</strong>. Catálogo PC.</span>
             <span>Edición PC • Actualizado</span>
         </div>
     </footer>
 
-    <!-- MODAL DE DESCARGA -->
+    <!-- MODAL DE DESCARGA (SOLO BOTÓN "DESCARGAR AHORA") -->
     <div id="modalDescarga" onclick="cerrarSiEsFondo(event, 'modalDescarga')" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-[#111726] border border-slate-700 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="relative h-48 bg-slate-900">
@@ -234,14 +228,11 @@
                         <span id="modalIdioma" class="text-white font-bold text-sm"></span>
                     </div>
                 </div>
-                <div class="space-y-2.5">
-                    <button onclick="simularDescarga('Servidor Directo')" class="w-full bg-pink-500 hover:bg-pink-400 text-white font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition">
-                        <i class="fa-solid fa-download"></i> Descargar (1 Parte)
-                    </button>
-                    <button onclick="simularDescarga('Torrent')" class="w-full bg-[#161e31] hover:bg-slate-700 text-white font-semibold py-3 rounded-xl text-sm flex items-center justify-center gap-2 border border-slate-700 transition">
-                        <i class="fa-solid fa-magnet text-cyan-400"></i> Descargar vía Torrent
-                    </button>
-                </div>
+
+                <!-- Botón único: Descargar Ahora -->
+                <button onclick="iniciarDescarga()" class="w-full bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400 hover:opacity-95 text-slate-950 font-extrabold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
+                    <i class="fa-solid fa-download"></i> Descargar Ahora
+                </button>
             </div>
         </div>
     </div>
@@ -278,7 +269,7 @@
     </div>
 
     <script>
-        // Catálogo limpio (sin juegos problemáticos y sin duplicado de Minecraft Dungeons)
+        // Deja downloadUrl vacío ("") hasta que me pases el link o archivo .torrent de cada juego
         const juegos = [
             {
                 id: 1,
@@ -290,7 +281,8 @@
                 idiomaCorto: "Español",
                 desc: "Combates con equipo ODM a alta velocidad reviviendo la historia de Eren y el Cuerpo de Exploración.",
                 img: "https://www.koeitecmoamerica.com/attackontitan3/us/assets/images/ogp.jpg",
-                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/449800/header.jpg"
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/449800/header.jpg",
+                downloadUrl: ""
             },
             {
                 id: 2,
@@ -302,7 +294,8 @@
                 idiomaCorto: "Español",
                 desc: "Acción en mundo abierto recorriendo Los Santos y el condado de Blaine.",
                 img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg",
-                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg"
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg",
+                downloadUrl: ""
             },
             {
                 id: 3,
@@ -314,7 +307,8 @@
                 idiomaCorto: "Español",
                 desc: "Una aventura de forajidos en el ocaso de la era del lejano oeste.",
                 img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
-                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg"
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
+                downloadUrl: ""
             },
             {
                 id: 4,
@@ -326,7 +320,8 @@
                 idiomaCorto: "Español Latino",
                 desc: "Survival horror modernizado con Leon S. Kennedy en una misión de rescate.",
                 img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg",
-                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg"
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg",
+                downloadUrl: ""
             },
             {
                 id: 5,
@@ -338,7 +333,8 @@
                 idiomaCorto: "Español",
                 desc: "Carreras en mundo abierto por desiertos, selvas y carreteras de México.",
                 img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg",
-                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg"
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg",
+                downloadUrl: ""
             },
             {
                 id: 6,
@@ -350,7 +346,8 @@
                 idiomaCorto: "Español Latino",
                 desc: "Kratos y Atreus viajan por los nueve reinos antes de la llegada del Ragnarök.",
                 img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg",
-                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg"
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg",
+                downloadUrl: ""
             },
             {
                 id: 7,
@@ -362,7 +359,8 @@
                 idiomaCorto: "Español",
                 desc: "RPG de acción en un vasto mundo de fantasía oscura repleto de jefes.",
                 img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg",
-                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg"
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg",
+                downloadUrl: ""
             },
             {
                 id: 8,
@@ -374,11 +372,13 @@
                 idiomaCorto: "Español",
                 desc: "Explora un reino subterráneo en ruinas lleno de secretos y combates precisos.",
                 img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg",
-                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg"
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg",
+                downloadUrl: ""
             }
         ];
 
         let generoActual = 'Todos';
+        let juegoSeleccionado = null;
 
         function normalizarTexto(str) {
             return str
@@ -443,7 +443,7 @@
 
                     <div class="px-4 py-3 border-t border-slate-800/80 flex items-center justify-between text-xs bg-[#0d121d]">
                         <span class="text-slate-400"><i class="fa-solid fa-language text-cyan-400 mr-1"></i> ${j.idiomaCorto}</span>
-                        <button onclick="abrirDescargaPorId(${j.id})" class="text-pink-400 font-bold hover:text-pink-300 transition">Descargar →</button>
+                        <button onclick="abrirDescargaPorId(${j.id})" class="text-pink-400 font-bold hover:text-pink-300 transition cursor-pointer">Descargar →</button>
                     </div>
                 </article>
             `).join('');
@@ -479,16 +479,32 @@
         function abrirDescargaPorId(id) {
             const j = juegos.find(item => item.id === id);
             if (!j) return;
+            juegoSeleccionado = j;
+
             document.getElementById('modalTitulo').textContent = j.titulo;
             document.getElementById('modalGenero').textContent = j.genero;
             document.getElementById('modalPeso').textContent = j.peso;
             document.getElementById('modalIdioma').textContent = j.idioma;
+
             const modalImg = document.getElementById('modalImg');
             modalImg.onerror = function () {
                 if (this.src !== j.fallbackImg) this.src = j.fallbackImg;
             };
             modalImg.src = j.img;
             abrirModal('modalDescarga');
+        }
+
+        function iniciarDescarga() {
+            if (!juegoSeleccionado) return;
+
+            if (juegoSeleccionado.downloadUrl && juegoSeleccionado.downloadUrl.trim() !== '') {
+                window.open(juegoSeleccionado.downloadUrl, '_blank', 'noopener,noreferrer');
+                cerrarModal('modalDescarga');
+                mostrarToast(`Abriendo descarga de ${juegoSeleccionado.titulo}...`);
+            } else {
+                cerrarModal('modalDescarga');
+                mostrarToast(`Sin enlace asignado aún para "${juegoSeleccionado.titulo}".`);
+            }
         }
 
         function abrirModal(id) {
@@ -516,12 +532,6 @@
             setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3200);
         }
 
-        function simularDescarga(servidor) {
-            const juego = document.getElementById('modalTitulo').textContent;
-            cerrarModal('modalDescarga');
-            mostrarToast(`Iniciando "${juego}" (${servidor})...`);
-        }
-
         function enviarPedido(e) {
             e.preventDefault();
             const nombre = document.getElementById('inputNombreJuego').value;
@@ -530,7 +540,6 @@
             mostrarToast(`Solicitud enviada para "${nombre}"`);
         }
 
-        // Generar copos de nieve pequeños en los costados izquierdo y derecho
         function crearNieveCostados() {
             const contenedores = [
                 document.getElementById('snowLeft'),
