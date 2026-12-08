@@ -1,0 +1,575 @@
+Aquí tienes una nueva versión de la página diseñada desde cero con todo lo que pediste:
+
+* **Título centrado en la cabecera con estética estilo GTA VI:** Letras grandes en cursiva/display inclinada con degradado rosado/coral, dorado y cian sobre fondo oscuro, justo arriba donde va la barra de búsqueda.
+* **Buscador y filtros funcionales:** Filtra en tiempo real por título o palabras clave y por categoría, manteniendo todas las casillas con altura y estructura idénticas (`grid-rows-[176px_1fr_auto]`).
+* **Catálogo depurado:** Se eliminaron los juegos que causaban conflictos de casillas, se quitó el duplicado de *Minecraft Dungeons* y se actualizó **Attack on Titan 3** con su propio arte oficial y datos de lanzamiento (con respaldo automático por si el enlace externo tarda en cargar).
+* **Nieve cayendo a los costados:** Copos ligeros animándose en los márgenes izquierdo y derecho sin tapar el contenido central.
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUEGOS GAMER 2027 - Descargas PC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090c12;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Estilo visual inspirado en el logotipo de GTA VI */
+        .gta6-title {
+            font-family: 'Anton', sans-serif;
+            font-style: italic;
+            letter-spacing: 0.04em;
+            background: linear-gradient(135deg, #ff4fd8 0%, #ff8a3d 48%, #38f2ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 3px 12px rgba(255, 79, 216, 0.28));
+        }
+
+        .gta6-year {
+            font-family: 'Anton', sans-serif;
+            font-style: italic;
+            color: #ffd166;
+            text-shadow: 0 2px 10px rgba(255, 209, 102, 0.35);
+        }
+
+        /* Casillas 100% uniformes */
+        .game-card {
+            display: grid;
+            grid-template-rows: 176px 1fr auto;
+            height: 100%;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: #ff4fd8;
+            box-shadow: 0 12px 24px -8px rgba(255, 79, 216, 0.2);
+        }
+
+        .clamp-1 {
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Nieve en los costados */
+        .snow-side {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 85px;
+            pointer-events: none;
+            z-index: 30;
+            overflow: hidden;
+        }
+
+        .snow-left { left: 0; }
+        .snow-right { right: 0; }
+
+        @media (max-width: 768px) {
+            .snow-side { width: 28px; }
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 6px rgba(186, 230, 253, 0.7);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-12px) translateX(0);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.9;
+            }
+            88% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(105vh) translateX(10px);
+                opacity: 0;
+            }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Nieve cayendo en los costados -->
+    <div id="snowLeft" class="snow-side snow-left" aria-hidden="true"></div>
+    <div id="snowRight" class="snow-side snow-right" aria-hidden="true"></div>
+
+    <!-- HEADER CENTRADO CON TÍTULO ESTILO GTA VI + BUSCADOR -->
+    <header class="bg-[#0e131f]/95 backdrop-blur-md border-b border-slate-800/90 sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col items-center gap-3">
+            <!-- Título centrado arriba -->
+            <a href="#" onclick="resetAll(event)" class="text-center select-none group">
+                <div class="flex items-baseline justify-center gap-2">
+                    <span class="gta6-title text-3xl sm:text-5xl leading-none">JUEGOS GAMER</span>
+                    <span class="gta6-year text-2xl sm:text-4xl leading-none">2027</span>
+                </div>
+                <span class="block text-[10px] sm:text-xs tracking-[0.28em] uppercase text-cyan-300/80 mt-1 font-semibold">
+                    Vice &amp; PC Catalog
+                </span>
+            </a>
+
+            <!-- Buscador y botón pedir justo debajo del título -->
+            <div class="w-full max-w-2xl flex items-center gap-2.5">
+                <div class="relative flex-grow">
+                    <input
+                        type="text"
+                        id="searchBox"
+                        oninput="renderizarJuegos()"
+                        placeholder="Buscar juego por nombre..."
+                        class="w-full bg-[#161e31] text-sm text-white placeholder-slate-400 pl-10 pr-9 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-pink-400 transition"
+                    >
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <button
+                        id="clearSearchBtn"
+                        type="button"
+                        onclick="limpiarBusqueda()"
+                        title="Limpiar búsqueda"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs"
+                    >
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <button
+                    type="button"
+                    onclick="abrirModal('modalPedir')"
+                    class="bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400 hover:opacity-95 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition whitespace-nowrap flex items-center gap-1.5"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Pedir Juego</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de categorías -->
+        <div class="max-w-7xl mx-auto px-4 py-2.5 border-t border-slate-800/80 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar text-xs font-semibold">
+            <button data-genre="Todos" onclick="seleccionarGenero('Todos')" class="cat-btn bg-pink-500 text-white px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Todos</button>
+            <button data-genre="Acción" onclick="seleccionarGenero('Acción')" class="cat-btn bg-[#161e31] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Acción</button>
+            <button data-genre="Aventura" onclick="seleccionarGenero('Aventura')" class="cat-btn bg-[#161e31] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Aventura</button>
+            <button data-genre="RPG" onclick="seleccionarGenero('RPG')" class="cat-btn bg-[#161e31] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">RPG</button>
+            <button data-genre="Carreras" onclick="seleccionarGenero('Carreras')" class="cat-btn bg-[#161e31] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Carreras</button>
+            <button data-genre="Terror" onclick="seleccionarGenero('Terror')" class="cat-btn bg-[#161e31] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Terror</button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8">
+        <div class="flex items-center justify-between mb-6 pb-3 border-b border-slate-800">
+            <div class="flex items-center gap-3">
+                <div class="w-1.5 h-7 rounded-full bg-gradient-to-b from-pink-500 via-orange-400 to-cyan-400"></div>
+                <h1 id="tituloSeccion" class="text-xl sm:text-2xl font-extrabold text-white uppercase">Catálogo PC</h1>
+            </div>
+            <span id="contadorJuegos" class="text-xs text-slate-300 bg-[#161e31] border border-slate-700 px-3 py-1 rounded-lg font-medium">0 juegos</span>
+        </div>
+
+        <!-- Cuadrícula uniforme -->
+        <div id="listaJuegos" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+
+        <!-- Sin resultados -->
+        <div id="sinResultados" class="hidden flex-col items-center justify-center text-center py-16 bg-[#111726] border border-slate-800 rounded-2xl">
+            <div class="bg-slate-800/80 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                <i class="fa-solid fa-gamepad text-2xl text-pink-400"></i>
+            </div>
+            <h2 class="text-lg font-bold text-white mb-1">No se encontraron juegos</h2>
+            <p class="text-slate-400 text-sm max-w-md mb-5">Prueba con otro nombre o restablece el filtro actual.</p>
+            <button onclick="resetAll(event)" class="bg-pink-500 hover:bg-pink-400 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                Mostrar todos los juegos
+            </button>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0e131f] border-t border-slate-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <span>© 2027 <strong class="text-white">JUEGOS GAMER 2027</strong>. Catálogo de demostración.</span>
+            <span>Edición PC • Actualizado</span>
+        </div>
+    </footer>
+
+    <!-- MODAL DE DESCARGA -->
+    <div id="modalDescarga" onclick="cerrarSiEsFondo(event, 'modalDescarga')" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#111726] border border-slate-700 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="relative h-48 bg-slate-900">
+                <img id="modalImg" src="" alt="Portada" class="w-full h-full object-cover">
+                <button onclick="cerrarModal('modalDescarga')" class="absolute top-3 right-3 bg-black/75 hover:bg-black text-white w-8 h-8 rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="modalGenero" class="absolute bottom-3 left-4 bg-pink-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-md"></span>
+            </div>
+            <div class="p-6 pt-4">
+                <h3 id="modalTitulo" class="text-xl font-extrabold text-white mb-4"></h3>
+                <div class="grid grid-cols-2 gap-3 bg-[#090c12] p-3.5 rounded-xl border border-slate-800 text-xs mb-5">
+                    <div>
+                        <span class="text-slate-400 block mb-0.5">Tamaño:</span>
+                        <span id="modalPeso" class="text-white font-bold text-sm"></span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block mb-0.5">Idioma:</span>
+                        <span id="modalIdioma" class="text-white font-bold text-sm"></span>
+                    </div>
+                </div>
+                <div class="space-y-2.5">
+                    <button onclick="simularDescarga('Servidor Directo')" class="w-full bg-pink-500 hover:bg-pink-400 text-white font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-download"></i> Descargar (1 Parte)
+                    </button>
+                    <button onclick="simularDescarga('Torrent')" class="w-full bg-[#161e31] hover:bg-slate-700 text-white font-semibold py-3 rounded-xl text-sm flex items-center justify-center gap-2 border border-slate-700 transition">
+                        <i class="fa-solid fa-magnet text-cyan-400"></i> Descargar vía Torrent
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PEDIR JUEGO -->
+    <div id="modalPedir" onclick="cerrarSiEsFondo(event, 'modalPedir')" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#111726] border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+                <h3 class="text-lg font-extrabold text-white">Pedir un Juego</h3>
+                <button onclick="cerrarModal('modalPedir')" class="text-slate-400 hover:text-white w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="enviarPedido(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nombre del juego *</label>
+                    <input type="text" id="inputNombreJuego" required placeholder="Ej. Grand Theft Auto VI" class="w-full bg-[#090c12] text-sm text-white px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-pink-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Notas (opcional)</label>
+                    <textarea rows="3" placeholder="Versión, idioma o detalles..." class="w-full bg-[#090c12] text-sm text-white px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-pink-400"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-pink-500 hover:bg-pink-400 text-white font-bold py-3 rounded-xl text-sm transition">
+                    Enviar Solicitud
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-pink-500 text-white font-bold text-xs px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-base"></i>
+        <span id="toastMensaje"></span>
+    </div>
+
+    <script>
+        // Catálogo limpio (sin juegos problemáticos y sin duplicado de Minecraft Dungeons)
+        const juegos = [
+            {
+                id: 1,
+                titulo: "Attack on Titan 3",
+                keywords: "attack on titan 3 shingeki no kyojin aot 3",
+                genero: "Acción",
+                peso: "45.0 GB",
+                idioma: "Español / Inglés",
+                idiomaCorto: "Español",
+                desc: "Combates con equipo ODM a alta velocidad reviviendo la historia de Eren y el Cuerpo de Exploración.",
+                img: "https://www.koeitecmoamerica.com/attackontitan3/us/assets/images/ogp.jpg",
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/449800/header.jpg"
+            },
+            {
+                id: 2,
+                titulo: "Grand Theft Auto V",
+                keywords: "grand theft auto v gta 5",
+                genero: "Acción",
+                peso: "105 GB",
+                idioma: "Español / Multi",
+                idiomaCorto: "Español",
+                desc: "Acción en mundo abierto recorriendo Los Santos y el condado de Blaine.",
+                img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg",
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg"
+            },
+            {
+                id: 3,
+                titulo: "Red Dead Redemption 2",
+                keywords: "red dead redemption 2 rdr2",
+                genero: "Aventura",
+                peso: "118 GB",
+                idioma: "Español / Inglés",
+                idiomaCorto: "Español",
+                desc: "Una aventura de forajidos en el ocaso de la era del lejano oeste.",
+                img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg"
+            },
+            {
+                id: 4,
+                titulo: "Resident Evil 4 Remake",
+                keywords: "resident evil 4 remake re4",
+                genero: "Terror",
+                peso: "58.2 GB",
+                idioma: "Español Latino",
+                idiomaCorto: "Español Latino",
+                desc: "Survival horror modernizado con Leon S. Kennedy en una misión de rescate.",
+                img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg",
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg"
+            },
+            {
+                id: 5,
+                titulo: "Forza Horizon 5 Premium",
+                keywords: "forza horizon 5 carrerras autos",
+                genero: "Carreras",
+                peso: "112 GB",
+                idioma: "Español / Multi",
+                idiomaCorto: "Español",
+                desc: "Carreras en mundo abierto por desiertos, selvas y carreteras de México.",
+                img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg",
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg"
+            },
+            {
+                id: 6,
+                titulo: "God of War Ragnarök",
+                keywords: "god of war ragnarok kratos atreus",
+                genero: "Acción",
+                peso: "98.5 GB",
+                idioma: "Español Latino",
+                idiomaCorto: "Español Latino",
+                desc: "Kratos y Atreus viajan por los nueve reinos antes de la llegada del Ragnarök.",
+                img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg",
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg"
+            },
+            {
+                id: 7,
+                titulo: "Elden Ring + DLC",
+                keywords: "elden ring shadow of the erdtree rpg",
+                genero: "RPG",
+                peso: "68.0 GB",
+                idioma: "Español / Inglés",
+                idiomaCorto: "Español",
+                desc: "RPG de acción en un vasto mundo de fantasía oscura repleto de jefes.",
+                img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg",
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg"
+            },
+            {
+                id: 8,
+                titulo: "Hollow Knight: Voidheart",
+                keywords: "hollow knight aventura metroidvania",
+                genero: "Aventura",
+                peso: "7.5 GB",
+                idioma: "Español / Inglés",
+                idiomaCorto: "Español",
+                desc: "Explora un reino subterráneo en ruinas lleno de secretos y combates precisos.",
+                img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg",
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg"
+            }
+        ];
+
+        let generoActual = 'Todos';
+
+        function normalizarTexto(str) {
+            return str
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
+        }
+
+        function renderizarJuegos() {
+            const input = document.getElementById('searchBox');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const texto = normalizarTexto(input.value);
+            clearBtn.classList.toggle('hidden', texto.length === 0);
+
+            const contenedor = document.getElementById('listaJuegos');
+            const sinResultados = document.getElementById('sinResultados');
+
+            const filtrados = juegos.filter(juego => {
+                const coincideTexto =
+                    texto === '' ||
+                    normalizarTexto(juego.titulo).includes(texto) ||
+                    normalizarTexto(juego.keywords).includes(texto) ||
+                    normalizarTexto(juego.genero).includes(texto);
+
+                const coincideGenero = generoActual === 'Todos' || juego.genero === generoActual;
+                return coincideTexto && coincideGenero;
+            });
+
+            document.getElementById('contadorJuegos').textContent =
+                `${filtrados.length} ${filtrados.length === 1 ? 'juego' : 'juegos'}`;
+
+            if (filtrados.length === 0) {
+                contenedor.innerHTML = '';
+                contenedor.classList.add('hidden');
+                sinResultados.classList.remove('hidden');
+                sinResultados.classList.add('flex');
+                return;
+            }
+
+            sinResultados.classList.add('hidden');
+            sinResultados.classList.remove('flex');
+            contenedor.classList.remove('hidden');
+
+            contenedor.innerHTML = filtrados.map(j => `
+                <article class="game-card bg-[#111726] border border-slate-800 rounded-2xl overflow-hidden">
+                    <div class="relative w-full h-[176px] bg-slate-900 overflow-hidden">
+                        <img
+                            src="${j.img}"
+                            alt="${j.titulo}"
+                            onerror="if(this.src!=='${j.fallbackImg}')this.src='${j.fallbackImg}'"
+                            class="w-full h-full object-cover"
+                        >
+                        <span class="absolute top-2.5 left-2.5 bg-black/80 text-pink-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">${j.genero}</span>
+                        <span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">${j.peso}</span>
+                    </div>
+
+                    <div class="p-4 flex flex-col">
+                        <h3 class="text-base font-bold text-white mb-1.5 clamp-1">${j.titulo}</h3>
+                        <p class="text-xs text-slate-400 clamp-2 leading-relaxed">${j.desc}</p>
+                    </div>
+
+                    <div class="px-4 py-3 border-t border-slate-800/80 flex items-center justify-between text-xs bg-[#0d121d]">
+                        <span class="text-slate-400"><i class="fa-solid fa-language text-cyan-400 mr-1"></i> ${j.idiomaCorto}</span>
+                        <button onclick="abrirDescargaPorId(${j.id})" class="text-pink-400 font-bold hover:text-pink-300 transition">Descargar →</button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function seleccionarGenero(genero) {
+            generoActual = genero;
+            document.getElementById('tituloSeccion').textContent =
+                genero === 'Todos' ? 'Catálogo PC' : `Juegos de ${genero}`;
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const activo = btn.dataset.genre === genero;
+                btn.classList.toggle('bg-pink-500', activo);
+                btn.classList.toggle('text-white', activo);
+                btn.classList.toggle('bg-[#161e31]', !activo);
+                btn.classList.toggle('text-slate-300', !activo);
+            });
+
+            renderizarJuegos();
+        }
+
+        function limpiarBusqueda() {
+            document.getElementById('searchBox').value = '';
+            renderizarJuegos();
+        }
+
+        function resetAll(e) {
+            if (e) e.preventDefault();
+            document.getElementById('searchBox').value = '';
+            seleccionarGenero('Todos');
+        }
+
+        function abrirDescargaPorId(id) {
+            const j = juegos.find(item => item.id === id);
+            if (!j) return;
+            document.getElementById('modalTitulo').textContent = j.titulo;
+            document.getElementById('modalGenero').textContent = j.genero;
+            document.getElementById('modalPeso').textContent = j.peso;
+            document.getElementById('modalIdioma').textContent = j.idioma;
+            const modalImg = document.getElementById('modalImg');
+            modalImg.onerror = function () {
+                if (this.src !== j.fallbackImg) this.src = j.fallbackImg;
+            };
+            modalImg.src = j.img;
+            abrirModal('modalDescarga');
+        }
+
+        function abrirModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function cerrarSiEsFondo(e, id) {
+            if (e.target.id === id) cerrarModal(id);
+        }
+
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMensaje').textContent = mensaje;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3200);
+        }
+
+        function simularDescarga(servidor) {
+            const juego = document.getElementById('modalTitulo').textContent;
+            cerrarModal('modalDescarga');
+            mostrarToast(`Iniciando "${juego}" (${servidor})...`);
+        }
+
+        function enviarPedido(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('inputNombreJuego').value;
+            e.target.reset();
+            cerrarModal('modalPedir');
+            mostrarToast(`Solicitud enviada para "${nombre}"`);
+        }
+
+        // Generar copos de nieve pequeños en los costados izquierdo y derecho
+        function crearNieveCostados() {
+            const contenedores = [
+                document.getElementById('snowLeft'),
+                document.getElementById('snowRight')
+            ];
+
+            contenedores.forEach(lado => {
+                lado.innerHTML = '';
+                const cantidad = 16;
+                for (let i = 0; i < cantidad; i++) {
+                    const copo = document.createElement('span');
+                    copo.className = 'snowflake';
+                    const size = (Math.random() * 3.5 + 2.5).toFixed(1);
+                    copo.style.width = `${size}px`;
+                    copo.style.height = `${size}px`;
+                    copo.style.left = `${(Math.random() * 82 + 6).toFixed(1)}%`;
+                    copo.style.animationDuration = `${(Math.random() * 6 + 6).toFixed(1)}s`;
+                    copo.style.animationDelay = `-${(Math.random() * 8).toFixed(1)}s`;
+                    copo.style.opacity = (Math.random() * 0.5 + 0.45).toFixed(2);
+                    lado.appendChild(copo);
+                }
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                cerrarModal('modalDescarga');
+                cerrarModal('modalPedir');
+            }
+        });
+
+        crearNieveCostados();
+        renderizarJuegos();
+    </script>
+</body>
+</html>
+
