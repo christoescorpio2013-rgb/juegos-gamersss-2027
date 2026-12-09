@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -419,20 +418,30 @@
                 .trim();
         }
 
-        // Solo Tekken 8 y Spider-Man: Miles Morales tienen enlaces asignados.
+        // Enlaces asignados a cada juego del catálogo.
         function iniciarDescarga() {
-            if (juegoSeleccionado && juegoSeleccionado.id === 8) {
-                window.location.href = 'https://madiashare.com/downloads?d=d8c77081dg0pmlgxhx2a';
-                return;
-            }
+            const enlaces = {
+                1: 'https://madiashare.com/downloads?d=d8c77081xk2nmwmcxaa5',
+                2: 'https://madiashare.com/downloads?d=d8c77082dngvmlbg2d9d',
+                3: 'https://madiashare.com/downloads?d=d8c7708e4ulmp1hejcw',
+                4: 'https://www.zetrrent.com/oHkEnIg6Mws6VVA/file',
+                5: 'https://madiashare.com/downloads?d=1layvgj23qujlxox1c0x',
+                6: 'https://madiashare.com/downloads?d=d8c7708y16dms7mi4kv',
+                7: 'https://madiashare.com/downloads?d=d8c77081wcfcmj8kslz5',
+                8: 'https://madiashare.com/downloads?d=d8c77081dg0pmlgxhx2a',
+                9: 'https://madiashare.com/downloads?d=1layvgjgrtlamvi7t5',
+                10: 'https://madiashare.com/downloads?d=d8c77081s7qcmwd387pj',
+                11: 'https://madiashare.com/downloads?d=d8c77081obpdmnkpvzl1'
+            };
 
-            if (juegoSeleccionado && juegoSeleccionado.id === 9) {
-                window.location.href = 'https://madiashare.com/downloads?d=1layvgjgrtlamvi7t5';
-                return;
-            }
+            const enlace = juegoSeleccionado ? enlaces[juegoSeleccionado.id] : null;
 
-            mostrarToast('Este juego todavía no tiene un enlace de descarga.');
-            cerrarModal('modalDescarga');
+            if (enlace) {
+                window.location.href = enlace;
+            } else {
+                mostrarToast('Este juego todavía no tiene un enlace de descarga.');
+                cerrarModal('modalDescarga');
+            }
         }
 
         function renderizarJuegos() {
