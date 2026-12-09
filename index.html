@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -261,64 +262,6 @@
     </div>
 
     <script>
-        const TORRENTS_CONFIG = {
-            gta5: {
-                archivo: "Grand.Theft.Auto.V.PC.torrent",
-                nombreInterno: "Grand Theft Auto V - PC",
-                infoHash: "11223344556677889900AABBCCDDEEFF00112233"
-            },
-            re4: {
-                archivo: "Resident.Evil.4.Remake.PC.torrent",
-                nombreInterno: "Resident Evil 4 Remake - PC",
-                infoHash: "223344556677889900AABBCCDDEEFF0011223344"
-            },
-            forza5: {
-                archivo: "Forza.Horizon.5.Deluxe.PC.torrent",
-                nombreInterno: "Forza Horizon 5 Deluxe",
-                infoHash: "556677889900AABBCCDDEEFF0011223344556677"
-            },
-            gowr: {
-                archivo: "God.of.War.Ragnarok.PC.torrent",
-                nombreInterno: "God of War Ragnarok",
-                infoHash: "6677889900AABBCCDDEEFF001122334455667788"
-            },
-            eldenring: {
-                archivo: "Elden.Ring.DLC.PC.torrent",
-                nombreInterno: "Elden Ring + Shadow of the Erdtree",
-                infoHash: "77889900AABBCCDDEEFF00112233445566778899"
-            },
-            sparkingzero: {
-                archivo: "Dragon.Ball.Sparking.ZERO.PC.torrent",
-                nombreInterno: "Dragon Ball Sparking! ZERO - PC",
-                infoHash: "889900AABBCCDDEEFF00112233445566778899AA"
-            },
-            dbfz: {
-                archivo: "Dragon.Ball.FighterZ.PC.torrent",
-                nombreInterno: "Dragon Ball FighterZ - PC",
-                infoHash: "3344556677889900AABBCCDDEEFF001122334455"
-            },
-            tekken8: {
-                archivo: "Tekken.8.PC.torrent",
-                nombreInterno: "Tekken 8 - PC",
-                infoHash: "9900AABBCCDDEEFF00112233445566778899AABB"
-            },
-            milesmorales: {
-                archivo: "Marvels.Spider-Man.Miles.Morales.PC.torrent",
-                nombreInterno: "Marvel's Spider-Man: Miles Morales - PC",
-                infoHash: "AABBCCDDEEFF00112233445566778899AABBCCDD"
-            },
-            fc27: {
-                archivo: "EA.SPORTS.FC.27.PC.torrent",
-                nombreInterno: "EA SPORTS FC 27 - PC",
-                infoHash: "BBCCDDEEFF00112233445566778899AABBCCDDEE"
-            },
-            mk1: {
-                archivo: "Mortal.Kombat.1.PC.torrent",
-                nombreInterno: "Mortal Kombat 1 - PC",
-                infoHash: "CCDDEEFF00112233445566778899AABBCCDDEEFF"
-            }
-        };
-
         const juegos = [
             {
                 id: 1,
@@ -465,15 +408,6 @@
             }
         ];
 
-        const TRACKERS_COMUNES = [
-            'udp://tracker.opentrackr.org:1337/announce',
-            'udp://open.stealth.si:80/announce',
-            'udp://tracker.torrent.eu.org:451/announce',
-            'udp://exodus.desync.com:6969/announce',
-            'udp://tracker.moeking.me:6969/announce',
-            'http://tracker.opentrackr.org:1337/announce'
-        ];
-
         let generoActual = 'Todos';
         let juegoSeleccionado = null;
 
@@ -485,129 +419,19 @@
                 .trim();
         }
 
-        const textEncoder = new TextEncoder();
-
-        function concatUint8Arrays(arrays) {
-            const total = arrays.reduce((sum, arr) => sum + arr.length, 0);
-            const result = new Uint8Array(total);
-            let offset = 0;
-            for (const arr of arrays) {
-                result.set(arr, offset);
-                offset += arr.length;
-            }
-            return result;
-        }
-
-        function bencodeString(str) {
-            const bytes = textEncoder.encode(String(str));
-            return concatUint8Arrays([
-                textEncoder.encode(`${bytes.length}:`),
-                bytes
-            ]);
-        }
-
-        function bencodeBytes(bytes) {
-            return concatUint8Arrays([
-                textEncoder.encode(`${bytes.length}:`),
-                bytes
-            ]);
-        }
-
-        function bencodeInt(num) {
-            return textEncoder.encode(`i${Math.floor(Number(num))}e`);
-        }
-
-        function bencodeList(items) {
-            return concatUint8Arrays([
-                textEncoder.encode('l'),
-                ...items,
-                textEncoder.encode('e')
-            ]);
-        }
-
-        function bencodeDict(entries) {
-            // Bencode exige claves ordenadas por bytes ASCII
-            const sorted = [...entries].sort((a, b) => {
-                const ka = textEncoder.encode(a[0]);
-                const kb = textEncoder.encode(b[0]);
-                const minLen = Math.min(ka.length, kb.length);
-                for (let i = 0; i < minLen; i++) {
-                    if (ka[i] !== kb[i]) return ka[i] - kb[i];
-                }
-                return ka.length - kb.length;
-            });
-
-            const parts = [textEncoder.encode('d')];
-            for (const [key, encodedVal] of sorted) {
-                parts.push(bencodeString(key));
-                parts.push(encodedVal);
-            }
-            parts.push(textEncoder.encode('e'));
-            return concatUint8Arrays(parts);
-        }
-
-        function construirTorrentBytes(juego, config) {
-            const cleanHash = (config.infoHash || '')
-                .replace(/[^0-9a-fA-F]/g, '')
-                .padEnd(40, '0')
-                .slice(0, 40);
-
-            const pieceBytes = new Uint8Array(20);
-            for (let i = 0; i < 20; i++) {
-                pieceBytes[i] = parseInt(cleanHash.slice(i * 2, i * 2 + 2), 16) || 0;
-            }
-
-            const nombreArchivo = `${config.nombreInterno || juego.titulo}.iso`;
-            const pieceLength = 262144; // 256 KB
-            const totalLength = pieceLength; // 1 pieza = 20 bytes exactos en "pieces"
-
-            const infoDict = bencodeDict([
-                ['length', bencodeInt(totalLength)],
-                ['name', bencodeString(nombreArchivo)],
-                ['piece length', bencodeInt(pieceLength)],
-                ['pieces', bencodeBytes(pieceBytes)]
-            ]);
-
-            const trackers = TRACKERS_COMUNES.filter(Boolean);
-            const rootEntries = [
-                ['announce', bencodeString(trackers[0])],
-                ['created by', bencodeString('JUEGOS GAMER 2027')],
-                ['creation date', bencodeInt(Math.floor(Date.now() / 1000))],
-                ['encoding', bencodeString('UTF-8')],
-                ['info', infoDict]
-            ];
-
-            if (trackers.length > 0) {
-                rootEntries.push([
-                    'announce-list',
-                    bencodeList(trackers.map(t => bencodeList([bencodeString(t)])))
-                ]);
-            }
-
-            return bencodeDict(rootEntries);
-        }
-
+        // Solo Tekken 8 y Spider-Man: Miles Morales tienen enlaces asignados.
         function iniciarDescarga() {
-            if (!juegoSeleccionado) return;
-            const config = TORRENTS_CONFIG[juegoSeleccionado.torrentTipo];
-            if (!config) {
-                mostrarToast(`No hay torrent configurado para ${juegoSeleccionado.titulo}`);
+            if (juegoSeleccionado && juegoSeleccionado.id === 8) {
+                window.location.href = 'https://madiashare.com/downloads?d=d8c77081dg0pmlgxhx2a';
                 return;
             }
 
-            const torrentBytes = construirTorrentBytes(juegoSeleccionado, config);
-            const blob = new Blob([torrentBytes], { type: 'application/x-bittorrent' });
-            const url = URL.createObjectURL(blob);
+            if (juegoSeleccionado && juegoSeleccionado.id === 9) {
+                window.location.href = 'https://madiashare.com/downloads?d=1layvgjgrtlamvi7t5';
+                return;
+            }
 
-            const enlace = document.createElement('a');
-            enlace.href = url;
-            enlace.download = config.archivo;
-            document.body.appendChild(enlace);
-            enlace.click();
-            document.body.removeChild(enlace);
-
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
-            mostrarToast(`Descargando ${config.archivo}...`);
+            mostrarToast('Este juego todavía no tiene un enlace de descarga.');
             cerrarModal('modalDescarga');
         }
 
@@ -808,8 +632,4 @@
     </script>
 </body>
 </html>
-
-
-
-
 
