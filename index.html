@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -145,11 +146,11 @@
 
                 <button
                     type="button"
-                    onclick="abrirModal('modalPedir')"
+                    onclick="abrirModal('modalDesbloquear')"
                     class="bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400 hover:opacity-95 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition whitespace-nowrap flex items-center gap-1.5"
                 >
-                    <i class="fa-solid fa-plus"></i>
-                    <span>Pedir Juego</span>
+                    <i class="fa-solid fa-lock-open"></i>
+                    <span>Desbloquear</span>
                 </button>
             </div>
         </div>
@@ -231,25 +232,31 @@
         </div>
     </div>
 
-    <div id="modalPedir" onclick="cerrarSiEsFondo(event, 'modalPedir')" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div id="modalDesbloquear" onclick="cerrarSiEsFondo(event, 'modalDesbloquear')" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-[#111726] border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
-                <h3 class="text-lg font-extrabold text-white">Pedir un Juego</h3>
-                <button onclick="cerrarModal('modalPedir')" class="text-slate-400 hover:text-white w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-800 transition">
+                <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-lock text-pink-400 mr-2"></i>Desbloquear catálogo</h3>
+                <button type="button" onclick="cerrarModal('modalDesbloquear')" class="text-slate-400 hover:text-white w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-800 transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <form onsubmit="enviarPedido(event)" class="space-y-4">
+            <p class="text-sm text-slate-300 mb-4">Ingresa el código para habilitar las descargas.</p>
+            <form onsubmit="validarCodigo(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nombre del juego *</label>
-                    <input type="text" id="inputNombreJuego" required placeholder="Ej. Grand Theft Auto VI" class="w-full bg-[#090c12] text-sm text-white px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-pink-400">
+                    <label for="codigoDesbloqueo" class="block text-xs font-semibold text-slate-300 mb-1.5">Código de desbloqueo</label>
+                    <input type="password" id="codigoDesbloqueo" inputmode="numeric" autocomplete="off" required placeholder="Escribe el código" class="w-full bg-[#090c12] text-sm text-white px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-pink-400">
+
+                    <p class="text-xs text-slate-400 mt-2">Soporte técnico: Contáctese al proveedor</p>
+
+                    <a href="https://wa.me/59178866913" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-400 hover:text-emerald-300 mt-1">
+                        <i class="fa-brands fa-whatsapp"></i> +591 78866913
+                    </a>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Notas (opcional)</label>
-                    <textarea id="inputNotasJuego" rows="3" placeholder="Versión, idioma o detalles..." class="w-full bg-[#090c12] text-sm text-white px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-pink-400"></textarea>
-                </div>
-                <button type="submit" class="w-full bg-pink-500 hover:bg-pink-400 text-white font-bold py-3 rounded-xl text-sm transition">
-                    Enviar Solicitud
+
+                <p id="errorCodigo" class="hidden text-sm text-red-400">Código incorrecto. Inténtalo otra vez.</p>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400 text-slate-950 font-extrabold py-3 rounded-xl text-sm transition">
+                    Desbloquear
                 </button>
             </form>
         </div>
@@ -419,7 +426,33 @@
         }
 
         // Enlaces asignados a cada juego del catálogo.
+        let catalogoDesbloqueado = false;
+
+        function validarCodigo(event) {
+            event.preventDefault();
+            const codigo = document.getElementById('codigoDesbloqueo').value.trim();
+            const error = document.getElementById('errorCodigo');
+
+            if (codigo === '25721') {
+                catalogoDesbloqueado = true;
+                document.getElementById('codigoDesbloqueo').value = '';
+                error.classList.add('hidden');
+                cerrarModal('modalDesbloquear');
+                mostrarToast('¡Catálogo desbloqueado! Ya puedes descargar.');
+            } else {
+                error.classList.remove('hidden');
+            }
+        }
+
         function iniciarDescarga() {
+            if (!catalogoDesbloqueado) {
+                cerrarModal('modalDescarga');
+                document.getElementById('codigoDesbloqueo').value = '';
+                document.getElementById('errorCodigo').classList.add('hidden');
+                abrirModal('modalDesbloquear');
+                return;
+            }
+
             const enlaces = {
                 1: 'https://madiashare.com/downloads?d=d8c77081xk2nmwmcxaa5',
                 2: 'https://madiashare.com/downloads?d=d8c77082dngvmlbg2d9d',
@@ -581,19 +614,6 @@
             }
         }
 
-        function enviarPedido(e) {
-            e.preventDefault();
-            const nombreInput = document.getElementById('inputNombreJuego');
-            const notasInput = document.getElementById('inputNotasJuego');
-            const nombre = nombreInput.value.trim();
-            if (!nombre) return;
-
-            mostrarToast(`Solicitud enviada para "${nombre}"`);
-            nombreInput.value = '';
-            if (notasInput) notasInput.value = '';
-            cerrarModal('modalPedir');
-        }
-
         function mostrarToast(mensaje) {
             const toast = document.getElementById('toast');
             const texto = document.getElementById('toastMensaje');
@@ -632,7 +652,7 @@
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') {
                 cerrarModal('modalDescarga');
-                cerrarModal('modalPedir');
+                cerrarModal('modalDesbloquear');
             }
         });
 
@@ -641,4 +661,3 @@
     </script>
 </body>
 </html>
-
