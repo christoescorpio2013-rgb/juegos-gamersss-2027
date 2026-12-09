@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,6 +6,7 @@
     <title>JUEGOS GAMER 2027 - Descargas PC</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap');
 
@@ -43,7 +43,7 @@
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
         }
 
-        /* Borde neón animado al pasar el cursor por cada juego */
+        /* Bordes neón animados */
         .game-card:hover {
             transform: translateY(-5px) scale(1.015);
             border: 1px solid transparent;
@@ -62,7 +62,7 @@
             100% { background-position: 0 0, 100% 50%; }
         }
 
-        /* Texto DOOM y rayo verde animado */
+        /* Fondo hexagonal */
         .hero-top {
             position: relative;
             isolation: isolate;
@@ -71,23 +71,21 @@
         }
 
         .hero-top::before {
-            content: "DOOM";
+            content: "";
             position: absolute;
             z-index: -1;
-            right: 3%;
-            top: 50%;
-            transform: translateY(-54%) skewX(-9deg);
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(5rem, 16vw, 10rem);
-            line-height: 0.8;
-            letter-spacing: 0.08em;
-            color: rgba(35, 255, 80, 0.10);
-            -webkit-text-stroke: 2px rgba(80, 255, 105, 0.28);
-            text-shadow: 0 0 18px rgba(35, 255, 80, 0.24);
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,0,0,0.28), rgba(0,0,0,0.48)),
+                url("fondo_hexagonal_limpio.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.95;
             pointer-events: none;
-            white-space: nowrap;
         }
 
+        /* Rayo verde animado */
         .hero-top::after {
             content: "";
             position: absolute;
@@ -105,12 +103,20 @@
         }
 
         @keyframes doomLaser {
-            0%, 100% { opacity: 0.35; transform: translateX(-18%) rotate(-12deg); }
-            50% { opacity: 1; transform: translateX(18%) rotate(-12deg); }
+            0%, 100% {
+                opacity: 0.35;
+                transform: translateX(-18%) rotate(-12deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(18%) rotate(-12deg);
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .game-card:hover, .hero-top::after { animation: none; }
+            .game-card:hover, .hero-top::after {
+                animation: none;
+            }
         }
 
         .clamp-1 {
@@ -167,7 +173,10 @@
         }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
 
@@ -177,18 +186,22 @@
     <div id="snowRight" class="snow-side snow-right" aria-hidden="true"></div>
 
     <header class="bg-[#0e131f]/95 backdrop-blur-md border-b border-slate-800/90 sticky top-0 z-40">
+
         <div class="hero-top max-w-5xl mx-auto px-4 py-4 flex flex-col items-center gap-3">
+
             <a href="#" onclick="resetAll(event)" class="text-center select-none group">
                 <div class="flex items-baseline justify-center gap-2">
                     <span class="gta6-title text-3xl sm:text-5xl leading-none">JUEGOS GAMER</span>
                     <span class="gta6-year text-2xl sm:text-4xl leading-none">2027</span>
                 </div>
+
                 <span class="block text-[10px] sm:text-xs tracking-[0.28em] uppercase text-cyan-300/80 mt-1 font-semibold">
                     Vice &amp; PC Catalog
                 </span>
             </a>
 
             <div class="w-full max-w-2xl flex items-center gap-2.5">
+
                 <div class="relative flex-grow">
                     <input
                         type="text"
@@ -197,7 +210,9 @@
                         placeholder="Buscar juego por nombre..."
                         class="w-full bg-[#161e31] text-sm text-white placeholder-slate-400 pl-10 pr-9 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-pink-400 transition"
                     >
+
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+
                     <button
                         id="clearSearchBtn"
                         type="button"
@@ -217,26 +232,38 @@
                     <i class="fa-solid fa-lock-open"></i>
                     <span>Desbloquear</span>
                 </button>
+
             </div>
         </div>
 
         <div class="max-w-7xl mx-auto px-4 py-2.5 border-t border-slate-800/80 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar text-xs font-semibold">
+
             <button data-genre="Todos" onclick="seleccionarGenero('Todos')" class="cat-btn bg-pink-500 text-white px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Todos</button>
+
             <button data-genre="Acción" onclick="seleccionarGenero('Acción')" class="cat-btn bg-[#161e31] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Acción</button>
+
             <button data-genre="Aventura" onclick="seleccionarGenero('Aventura')" class="cat-btn bg-[#161e31] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Aventura</button>
+
             <button data-genre="RPG" onclick="seleccionarGenero('RPG')" class="cat-btn bg-[#161e31] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">RPG</button>
+
             <button data-genre="Carreras" onclick="seleccionarGenero('Carreras')" class="cat-btn bg-[#161e31] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Carreras</button>
+
             <button data-genre="Terror" onclick="seleccionarGenero('Terror')" class="cat-btn bg-[#161e31] text-slate-300 hover:bg-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap transition">Terror</button>
+
         </div>
     </header>
 
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8">
+
         <div class="flex items-center justify-between mb-6 pb-3 border-b border-slate-800">
             <div class="flex items-center gap-3">
                 <div class="w-1.5 h-7 rounded-full bg-gradient-to-b from-pink-500 via-orange-400 to-cyan-400"></div>
                 <h1 id="tituloSeccion" class="text-xl sm:text-2xl font-extrabold text-white uppercase">Catálogo PC</h1>
             </div>
-            <span id="contadorJuegos" class="text-xs text-slate-300 bg-[#161e31] border border-slate-700 px-3 py-1 rounded-lg font-medium">0 juegos</span>
+
+            <span id="contadorJuegos" class="text-xs text-slate-300 bg-[#161e31] border border-slate-700 px-3 py-1 rounded-lg font-medium">
+                0 juegos
+            </span>
         </div>
 
         <div id="listaJuegos" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
@@ -245,17 +272,25 @@
             <div class="bg-slate-800/80 w-16 h-16 rounded-full flex items-center justify-center mb-4">
                 <i class="fa-solid fa-gamepad text-2xl text-pink-400"></i>
             </div>
+
             <h2 class="text-lg font-bold text-white mb-1">No se encontraron juegos</h2>
-            <p class="text-slate-400 text-sm max-w-md mb-5">Prueba con otro nombre o restablece el filtro actual.</p>
+
+            <p class="text-slate-400 text-sm max-w-md mb-5">
+                Prueba con otro nombre o restablece el filtro actual.
+            </p>
+
             <button onclick="resetAll(event)" class="bg-pink-500 hover:bg-pink-400 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
                 Mostrar todos los juegos
             </button>
         </div>
+
     </main>
 
     <footer class="bg-[#0e131f] border-t border-slate-800 py-6 mt-12">
         <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+
             <span>© 2027 <strong class="text-white">JUEGOS GAMER 2027</strong>. Catálogo PC.</span>
+
             <a
                 href="https://wa.me/59178866913?text=Hola%2C%20necesito%20soporte%20t%C3%A9cnico%20en%20JUEGOS%20GAMER%202027."
                 target="_blank"
@@ -265,54 +300,84 @@
                 <i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i>
                 <span>Soporte técnico</span>
             </a>
+
         </div>
     </footer>
 
+    <!-- VENTANA DE DESCARGA -->
     <div id="modalDescarga" onclick="cerrarSiEsFondo(event, 'modalDescarga')" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+
         <div class="bg-[#111726] border border-slate-700 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+
             <div class="relative h-48 bg-slate-900">
                 <img id="modalImg" src="" alt="Portada" class="w-full h-full object-cover">
+
                 <button onclick="cerrarModal('modalDescarga')" class="absolute top-3 right-3 bg-black/75 hover:bg-black text-white w-8 h-8 rounded-full flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
+
                 <span id="modalGenero" class="absolute bottom-3 left-4 bg-pink-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-md"></span>
             </div>
 
             <div class="p-6 pt-4">
+
                 <h3 id="modalTitulo" class="text-xl font-extrabold text-white mb-4"></h3>
 
                 <div class="grid grid-cols-2 gap-3 bg-[#090c12] p-3.5 rounded-xl border border-slate-800 text-xs mb-5">
+
                     <div>
                         <span class="text-slate-400 block mb-0.5">Tamaño:</span>
                         <span id="modalPeso" class="text-white font-bold text-sm"></span>
                     </div>
+
                     <div>
                         <span class="text-slate-400 block mb-0.5">Idioma:</span>
                         <span id="modalIdioma" class="text-white font-bold text-sm"></span>
                     </div>
+
                 </div>
 
-                <button type="button" onclick="iniciarDescarga()" class="w-full bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400 hover:opacity-95 text-slate-950 font-extrabold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
+                <button
+                    type="button"
+                    onclick="iniciarDescarga()"
+                    class="w-full bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400 hover:opacity-95 text-slate-950 font-extrabold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg transition cursor-pointer"
+                >
                     <i class="fa-solid fa-download"></i> Descargar Ahora
                 </button>
+
             </div>
         </div>
     </div>
 
+    <!-- VENTANA PARA DESBLOQUEAR -->
     <div id="modalDesbloquear" onclick="cerrarSiEsFondo(event, 'modalDesbloquear')" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+
         <div class="bg-[#111726] border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
-                <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-lock text-pink-400 mr-2"></i>Desbloquear catálogo</h3>
+
+                <h3 class="text-lg font-extrabold text-white">
+                    <i class="fa-solid fa-lock text-pink-400 mr-2"></i>
+                    Desbloquear catálogo
+                </h3>
+
                 <button type="button" onclick="cerrarModal('modalDesbloquear')" class="text-slate-400 hover:text-white w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-800 transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
+
             </div>
 
-            <p class="text-sm text-slate-300 mb-4">Ingresa el código para habilitar las descargas.</p>
+            <p class="text-sm text-slate-300 mb-4">
+                Ingresa el código para habilitar las descargas.
+            </p>
 
             <form onsubmit="validarCodigo(event)" class="space-y-4">
+
                 <div>
-                    <label for="codigoDesbloqueo" class="block text-xs font-semibold text-slate-300 mb-1.5">Código de desbloqueo</label>
+
+                    <label for="codigoDesbloqueo" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                        Código de desbloqueo
+                    </label>
 
                     <input
                         type="password"
@@ -324,29 +389,44 @@
                         class="w-full bg-[#090c12] text-sm text-white px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-pink-400"
                     >
 
-                    <p class="text-xs text-slate-400 mt-2">Soporte técnico: Contáctese al proveedor</p>
+                    <p class="text-xs text-slate-400 mt-2">
+                        Soporte técnico: Contáctese al proveedor
+                    </p>
 
-                    <a href="https://wa.me/59178866913" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-400 hover:text-emerald-300 mt-1">
+                    <a
+                        href="https://wa.me/59178866913"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-400 hover:text-emerald-300 mt-1"
+                    >
                         <i class="fa-brands fa-whatsapp"></i> +591 78866913
                     </a>
+
                 </div>
 
-                <p id="errorCodigo" class="hidden text-sm text-red-400">Código incorrecto. Inténtalo otra vez.</p>
+                <p id="errorCodigo" class="hidden text-sm text-red-400">
+                    Código incorrecto. Inténtalo otra vez.
+                </p>
 
                 <button type="submit" class="w-full bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400 text-slate-950 font-extrabold py-3 rounded-xl text-sm transition">
                     Desbloquear
                 </button>
+
             </form>
         </div>
     </div>
 
+    <!-- MENSAJE DE NOTIFICACIÓN -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-pink-500 text-white font-bold text-xs px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
         <i class="fa-solid fa-circle-check text-base"></i>
         <span id="toastMensaje"></span>
     </div>
 
     <script>
+
+        /* CATÁLOGO DE JUEGOS */
         const juegos = [
+
             {
                 id: 1,
                 titulo: "Grand Theft Auto V",
@@ -360,6 +440,7 @@
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg",
                 torrentTipo: "gta5"
             },
+
             {
                 id: 2,
                 titulo: "Resident Evil 4 Remake",
@@ -373,6 +454,7 @@
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg",
                 torrentTipo: "re4"
             },
+
             {
                 id: 3,
                 titulo: "Forza Horizon 5 Deluxe",
@@ -386,6 +468,7 @@
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg",
                 torrentTipo: "forza5"
             },
+
             {
                 id: 4,
                 titulo: "God of War Ragnarök",
@@ -399,6 +482,7 @@
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg",
                 torrentTipo: "gowr"
             },
+
             {
                 id: 5,
                 titulo: "Elden Ring + DLC",
@@ -412,6 +496,7 @@
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg",
                 torrentTipo: "eldenring"
             },
+
             {
                 id: 6,
                 titulo: "Dragon Ball Sparking! ZERO",
@@ -425,6 +510,7 @@
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1790600/header.jpg",
                 torrentTipo: "sparkingzero"
             },
+
             {
                 id: 7,
                 titulo: "Dragon Ball FighterZ",
@@ -438,6 +524,7 @@
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/678950/header.jpg",
                 torrentTipo: "dbfz"
             },
+
             {
                 id: 8,
                 titulo: "Tekken 8",
@@ -451,6 +538,7 @@
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778820/header.jpg",
                 torrentTipo: "tekken8"
             },
+
             {
                 id: 9,
                 titulo: "Spider-Man: Miles Morales",
@@ -464,6 +552,7 @@
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817190/header.jpg",
                 torrentTipo: "milesmorales"
             },
+
             {
                 id: 10,
                 titulo: "FC27",
@@ -477,6 +566,7 @@
                 fallbackImg: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80",
                 torrentTipo: "fc27"
             },
+
             {
                 id: 11,
                 titulo: "Mortal Kombat 1",
@@ -490,6 +580,7 @@
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/header.jpg",
                 torrentTipo: "mk1"
             }
+
         ];
 
         let generoActual = 'Todos';
@@ -503,7 +594,7 @@
                 .trim();
         }
 
-        // Código de desbloqueo del catálogo
+        /* CÓDIGO DE DESBLOQUEO */
         let catalogoDesbloqueado = false;
 
         function validarCodigo(event) {
@@ -513,37 +604,60 @@
             const error = document.getElementById('errorCodigo');
 
             if (codigo === '25721') {
+
                 catalogoDesbloqueado = true;
+
                 document.getElementById('codigoDesbloqueo').value = '';
                 error.classList.add('hidden');
+
                 cerrarModal('modalDesbloquear');
+
                 mostrarToast('¡Catálogo desbloqueado! Ya puedes descargar.');
+
             } else {
                 error.classList.remove('hidden');
             }
         }
 
+        /* ENLACES DE DESCARGA */
         function iniciarDescarga() {
+
             if (!catalogoDesbloqueado) {
+
                 cerrarModal('modalDescarga');
+
                 document.getElementById('codigoDesbloqueo').value = '';
                 document.getElementById('errorCodigo').classList.add('hidden');
+
                 abrirModal('modalDesbloquear');
+
                 return;
             }
 
             const enlaces = {
+
                 1: 'https://madiashare.com/downloads?d=d8c77081xk2nmwmcxaa5',
+
                 2: 'https://madiashare.com/downloads?d=d8c77082dngvmlbg2d9d',
+
                 3: 'https://madiashare.com/downloads?d=d8c7708e4ulmp1hejcw',
+
                 4: 'https://www.zetrrent.com/oHkEnIg6Mws6VVA/file',
+
                 5: 'https://madiashare.com/downloads?d=1layvgj23qujlxox1c0x',
+
                 6: 'https://madiashare.com/downloads?d=d8c7708y16dms7mi4kv',
+
                 7: 'https://madiashare.com/downloads?d=d8c77081wcfcmj8kslz5',
+
                 8: 'https://madiashare.com/downloads?d=d8c77081dg0pmlgxhx2a',
+
                 9: 'https://madiashare.com/downloads?d=1layvgjgrtlamvi7t5',
+
                 10: 'https://madiashare.com/downloads?d=d8c77081s7qcmwd387pj',
+
                 11: 'https://madiashare.com/downloads?d=d8c77081obpdmnkpvzl1'
+
             };
 
             const enlace = juegoSeleccionado ? enlaces[juegoSeleccionado.id] : null;
@@ -556,23 +670,31 @@
             }
         }
 
+        /* MOSTRAR JUEGOS */
         function renderizarJuegos() {
+
             const input = document.getElementById('searchBox');
             const clearBtn = document.getElementById('clearSearchBtn');
+
             const texto = normalizarTexto(input.value);
+
             clearBtn.classList.toggle('hidden', texto.length === 0);
 
             const contenedor = document.getElementById('listaJuegos');
             const sinResultados = document.getElementById('sinResultados');
 
             const filtrados = juegos.filter(juego => {
+
                 const coincideTexto =
                     texto === '' ||
                     normalizarTexto(juego.titulo).includes(texto) ||
                     normalizarTexto(juego.keywords).includes(texto) ||
                     normalizarTexto(juego.genero).includes(texto);
 
-                const coincideGenero = generoActual === 'Todos' || juego.genero === generoActual;
+                const coincideGenero =
+                    generoActual === 'Todos' ||
+                    juego.genero === generoActual;
+
                 return coincideTexto && coincideGenero;
             });
 
@@ -580,20 +702,27 @@
                 `${filtrados.length} ${filtrados.length === 1 ? 'juego' : 'juegos'}`;
 
             if (filtrados.length === 0) {
+
                 contenedor.innerHTML = '';
                 contenedor.classList.add('hidden');
+
                 sinResultados.classList.remove('hidden');
                 sinResultados.classList.add('flex');
+
                 return;
             }
 
             sinResultados.classList.add('hidden');
             sinResultados.classList.remove('flex');
+
             contenedor.classList.remove('hidden');
 
             contenedor.innerHTML = filtrados.map(j => `
+
                 <article class="game-card bg-[#111726] border border-slate-800 rounded-2xl overflow-hidden">
+
                     <div class="relative w-full h-[176px] bg-slate-900 overflow-hidden">
+
                         <img
                             src="${j.img}"
                             alt="${j.titulo}"
@@ -608,64 +737,95 @@
                         <span class="absolute top-2.5 right-2.5 bg-black/80 text-cyan-300 text-[11px] font-bold px-2.5 py-1 rounded-md border border-slate-700/80">
                             ${j.peso}
                         </span>
+
                     </div>
 
                     <div class="p-4 flex flex-col justify-between">
+
                         <div>
-                            <h2 class="text-base font-extrabold text-white clamp-1 mb-1.5">${j.titulo}</h2>
-                            <p class="text-xs text-slate-400 clamp-2 leading-relaxed">${j.desc}</p>
+                            <h2 class="text-base font-extrabold text-white clamp-1 mb-1.5">
+                                ${j.titulo}
+                            </h2>
+
+                            <p class="text-xs text-slate-400 clamp-2 leading-relaxed">
+                                ${j.desc}
+                            </p>
                         </div>
 
                         <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-                            <span><i class="fa-solid fa-globe text-cyan-400 mr-1"></i>${j.idiomaCorto}</span>
-                            <span class="text-amber-300 font-semibold"><i class="fa-solid fa-magnet mr-1"></i>Torrent</span>
+
+                            <span>
+                                <i class="fa-solid fa-globe text-cyan-400 mr-1"></i>
+                                ${j.idiomaCorto}
+                            </span>
+
+                            <span class="text-amber-300 font-semibold">
+                                <i class="fa-solid fa-magnet mr-1"></i>
+                                Torrent
+                            </span>
+
                         </div>
                     </div>
 
                     <div class="px-4 pb-4">
+
                         <button
                             type="button"
                             onclick="abrirModalDescarga(${j.id})"
                             class="w-full bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400 hover:opacity-95 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
                         >
-                            <i class="fa-solid fa-download"></i> Ver Descarga
+                            <i class="fa-solid fa-download"></i>
+                            Ver Descarga
                         </button>
+
                     </div>
+
                 </article>
+
             `).join('');
         }
 
+        /* FILTROS DE GÉNERO */
         function seleccionarGenero(genero) {
+
             generoActual = genero;
 
             document.getElementById('tituloSeccion').textContent =
                 genero === 'Todos' ? 'Catálogo PC' : `Catálogo PC • ${genero}`;
 
             document.querySelectorAll('.cat-btn').forEach(btn => {
+
                 const activo = btn.dataset.genre === genero;
 
                 btn.classList.toggle('bg-pink-500', activo);
                 btn.classList.toggle('text-white', activo);
+
                 btn.classList.toggle('bg-[#161e31]', !activo);
                 btn.classList.toggle('text-slate-300', !activo);
+
             });
 
             renderizarJuegos();
         }
 
+        /* LIMPIAR BÚSQUEDA */
         function limpiarBusqueda() {
             document.getElementById('searchBox').value = '';
             renderizarJuegos();
         }
 
         function resetAll(e) {
+
             if (e) e.preventDefault();
 
             document.getElementById('searchBox').value = '';
+
             seleccionarGenero('Todos');
         }
 
+        /* ABRIR VENTANA DE DESCARGA */
         function abrirModalDescarga(id) {
+
             const juego = juegos.find(item => item.id === id);
 
             if (!juego) return;
@@ -681,7 +841,9 @@
             abrirModal('modalDescarga');
         }
 
+        /* ABRIR Y CERRAR VENTANAS */
         function abrirModal(idModal) {
+
             const modal = document.getElementById(idModal);
 
             if (!modal) return;
@@ -691,6 +853,7 @@
         }
 
         function cerrarModal(idModal) {
+
             const modal = document.getElementById(idModal);
 
             if (!modal) return;
@@ -700,12 +863,15 @@
         }
 
         function cerrarSiEsFondo(event, idModal) {
+
             if (event.target.id === idModal) {
                 cerrarModal(idModal);
             }
         }
 
+        /* NOTIFICACIONES */
         function mostrarToast(mensaje) {
+
             const toast = document.getElementById('toast');
             const texto = document.getElementById('toastMensaje');
 
@@ -717,19 +883,25 @@
             clearTimeout(window._toastTimer);
 
             window._toastTimer = setTimeout(() => {
+
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-20', 'opacity-0');
+
             }, 3000);
         }
 
+        /* EFECTO DE NIEVE */
         function crearNieveLateral() {
+
             const left = document.getElementById('snowLeft');
             const right = document.getElementById('snowRight');
 
             const contenedores = [left, right].filter(Boolean);
 
             contenedores.forEach(contenedor => {
+
                 for (let i = 0; i < 18; i++) {
+
                     const flake = document.createElement('span');
 
                     flake.className = 'snowflake';
@@ -747,15 +919,22 @@
             });
         }
 
+        /* CERRAR VENTANAS CON ESCAPE */
         document.addEventListener('keydown', e => {
+
             if (e.key === 'Escape') {
+
                 cerrarModal('modalDescarga');
                 cerrarModal('modalDesbloquear');
+
             }
         });
 
+        /* INICIAR PÁGINA */
         crearNieveLateral();
         renderizarJuegos();
+
     </script>
+
 </body>
 </html>
