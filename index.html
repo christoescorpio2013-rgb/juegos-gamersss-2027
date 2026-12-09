@@ -269,6 +269,49 @@
     </div>
 
     <script>
+        const TORRENTS_CONFIG = {
+            aot3: {
+                archivo: "Attack.on.Titan.3.Digital.Deluxe.Edition.PC.torrent",
+                nombreInterno: "Attack on Titan 3 - Digital Deluxe Edition",
+                infoHash: "A1B2C3D4E5F60718293A4B5C6D7E8F90A1B2C3D4"
+            },
+            gta5: {
+                archivo: "Grand.Theft.Auto.V.PC.torrent",
+                nombreInterno: "Grand Theft Auto V - PC",
+                infoHash: "11223344556677889900AABBCCDDEEFF00112233"
+            },
+            re4: {
+                archivo: "Resident.Evil.4.Remake.PC.torrent",
+                nombreInterno: "Resident Evil 4 Remake - PC",
+                infoHash: "223344556677889900AABBCCDDEEFF0011223344"
+            },
+            forza5: {
+                archivo: "Forza.Horizon.5.Deluxe.PC.torrent",
+                nombreInterno: "Forza Horizon 5 Deluxe",
+                infoHash: "556677889900AABBCCDDEEFF0011223344556677"
+            },
+            gowr: {
+                archivo: "God.of.War.Ragnarok.PC.torrent",
+                nombreInterno: "God of War Ragnarok",
+                infoHash: "6677889900AABBCCDDEEFF001122334455667788"
+            },
+            eldenring: {
+                archivo: "Elden.Ring.DLC.PC.torrent",
+                nombreInterno: "Elden Ring + Shadow of the Erdtree",
+                infoHash: "77889900AABBCCDDEEFF00112233445566778899"
+            },
+            sparkingzero: {
+                archivo: "Dragon.Ball.Sparking.ZERO.PC.torrent",
+                nombreInterno: "Dragon Ball Sparking! ZERO - PC",
+                infoHash: "889900AABBCCDDEEFF00112233445566778899AA"
+            },
+            dbfz: {
+                archivo: "Dragon.Ball.FighterZ.PC.torrent",
+                nombreInterno: "Dragon Ball FighterZ - PC",
+                infoHash: "3344556677889900AABBCCDDEEFF001122334455"
+            }
+        };
+
         // Cada juego con torrentTipo asignado descarga exclusivamente su propio archivo .torrent
         const juegos = [
             {
@@ -280,51 +323,38 @@
                 idioma: "Español / Inglés",
                 idiomaCorto: "Español",
                 desc: "Combates con equipo ODM a alta velocidad reviviendo la historia de Eren y el Cuerpo de Exploración. Descarga vía torrent.",
-                img: "https://www.koeitecmoamerica.com/attackontitan3/us/assets/images/ogp.jpg",
+                img: "Captura de pantalla 2026-12-08 211221_2.png",
                 fallbackImg: "https://www.koeitecmoamerica.com/attackontitan3/us/assets/images/ogp.jpg",
                 torrentTipo: "aot3"
             },
             {
                 id: 2,
                 titulo: "Grand Theft Auto V",
-                keywords: "grand theft auto v gta 5",
+                keywords: "grand theft auto v gta 5 torrent",
                 genero: "Acción",
                 peso: "105 GB",
                 idioma: "Español / Multi",
                 idiomaCorto: "Español",
-                desc: "Acción en mundo abierto recorriendo Los Santos y el condado de Blaine.",
+                desc: "Acción en mundo abierto recorriendo Los Santos y el condado de Blaine. Descarga vía torrent.",
                 img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg",
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg",
-                torrentTipo: null
+                torrentTipo: "gta5"
             },
             {
                 id: 3,
-                titulo: "Red Dead Redemption 2",
-                keywords: "red dead redemption 2 rdr2",
-                genero: "Aventura",
-                peso: "118 GB",
-                idioma: "Español / Inglés",
-                idiomaCorto: "Español",
-                desc: "Una aventura de forajidos en el ocaso de la era del lejano oeste.",
-                img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
-                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
-                torrentTipo: null
-            },
-            {
-                id: 4,
                 titulo: "Resident Evil 4 Remake",
-                keywords: "resident evil 4 remake re4",
+                keywords: "resident evil 4 remake re4 torrent",
                 genero: "Terror",
                 peso: "58.2 GB",
                 idioma: "Español Latino",
                 idiomaCorto: "Español Latino",
-                desc: "Survival horror modernizado con Leon S. Kennedy en una misión de rescate.",
+                desc: "Survival horror modernizado con Leon S. Kennedy en una misión de rescate. Descarga vía torrent.",
                 img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg",
                 fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg",
-                torrentTipo: null
+                torrentTipo: "re4"
             },
             {
-                id: 5,
+                id: 4,
                 titulo: "Forza Horizon 5 Deluxe",
                 keywords: "forza horizon 5 deluxe carreras autos torrent",
                 genero: "Carreras",
@@ -337,7 +367,7 @@
                 torrentTipo: "forza5"
             },
             {
-                id: 6,
+                id: 5,
                 titulo: "God of War Ragnarök",
                 keywords: "god of war ragnarok kratos atreus torrent",
                 genero: "Acción",
@@ -350,7 +380,7 @@
                 torrentTipo: "gowr"
             },
             {
-                id: 7,
+                id: 6,
                 titulo: "Elden Ring + DLC",
                 keywords: "elden ring shadow of the erdtree rpg torrent",
                 genero: "RPG",
@@ -363,17 +393,30 @@
                 torrentTipo: "eldenring"
             },
             {
-                id: 8,
-                titulo: "Hollow Knight: Voidheart",
-                keywords: "hollow knight aventura metroidvania",
-                genero: "Aventura",
-                peso: "7.5 GB",
+                id: 7,
+                titulo: "Dragon Ball Sparking! ZERO",
+                keywords: "dragon ball sparking zero budokai tenkaichi goku vegeta torrent",
+                genero: "Acción",
+                peso: "30.0 GB",
                 idioma: "Español / Inglés",
                 idiomaCorto: "Español",
-                desc: "Explora un reino subterráneo en ruinas lleno de secretos y combates precisos.",
-                img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg",
-                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg",
-                torrentTipo: null
+                desc: "Batallas destructivas en 3D con un enorme plantel de guerreros y transformaciones. Descarga vía torrent.",
+                img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1790600/header.jpg",
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1790600/header.jpg",
+                torrentTipo: "sparkingzero"
+            },
+            {
+                id: 8,
+                titulo: "Dragon Ball FighterZ",
+                keywords: "dragon ball fighterz dbfz goku vegeta peleas torrent",
+                genero: "Acción",
+                peso: "6.5 GB",
+                idioma: "Español / Inglés",
+                idiomaCorto: "Español",
+                desc: "Combates 3v3 de alta velocidad con gráficos estilo anime fieles a Dragon Ball. Descarga vía torrent.",
+                img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/678950/header.jpg",
+                fallbackImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/678950/header.jpg",
+                torrentTipo: "dbfz"
             }
         ];
 
@@ -625,7 +668,6 @@
                 btn.classList.toggle('bg-[#161e31]', !activo);
                 btn.classList.toggle('text-slate-300', !activo);
             });
-
             renderizarJuegos();
         }
 
@@ -634,265 +676,166 @@
             renderizarJuegos();
         }
 
-        function resetAll(e) {
-            if (e) e.preventDefault();
+        function resetAll(event) {
+            if (event) event.preventDefault();
             document.getElementById('searchBox').value = '';
             seleccionarGenero('Todos');
-        }
-
-        function abrirDescargaPorId(id) {
-            const j = juegos.find(item => item.id === id);
-            if (!j) return;
-            juegoSeleccionado = j;
-
-            document.getElementById('modalTitulo').textContent = j.titulo;
-            document.getElementById('modalGenero').textContent = j.genero;
-            document.getElementById('modalPeso').textContent = j.peso;
-            document.getElementById('modalIdioma').textContent = j.idioma;
-
-            const modalImg = document.getElementById('modalImg');
-            modalImg.onerror = function () {
-                if (this.src !== j.fallbackImg) this.src = j.fallbackImg;
-            };
-            modalImg.src = j.img;
-            abrirModal('modalDescarga');
-        }
-
-        function dispararDescargaBlob(torrentBytes, nombreTorrent) {
-            const blob = new Blob([torrentBytes], { type: 'application/x-bittorrent' });
-            const url = URL.createObjectURL(blob);
-
-            const enlace = document.createElement('a');
-            enlace.href = url;
-            enlace.download = nombreTorrent;
-            document.body.appendChild(enlace);
-            enlace.click();
-            document.body.removeChild(enlace);
-            URL.revokeObjectURL(url);
-        }
-
-        function construirTorrentBencode({
-            nombreCarpeta,
-            creator,
-            creationDate,
-            pieceLength,
-            partSize,
-            totalParts,
-            lastPartSize,
-            nombreParteFn,
-            seedOffset
-        }) {
-            let announceListBencode = 'l';
-            TRACKERS_COMUNES.forEach(t => {
-                announceListBencode += `l${t.length}:${t}e`;
-            });
-            announceListBencode += 'e';
-
-            let filesBencode = 'l';
-            for (let i = 1; i <= totalParts; i++) {
-                const rarName = nombreParteFn(i);
-                const len = i === totalParts ? lastPartSize : partSize;
-                filesBencode += `d6:lengthi${len}e4:pathl${rarName.length}:${rarName}ee`;
-            }
-            filesBencode += 'e';
-
-            const totalBytes = partSize * (totalParts - 1) + lastPartSize;
-            const totalPieces = Math.ceil(totalBytes / pieceLength);
-            const piecesRaw = new Uint8Array(totalPieces * 20);
-            for (let i = 0; i < piecesRaw.length; i++) {
-                piecesRaw[i] = (i * seedOffset + 19) & 0xff;
-            }
-
-            const headerBencode =
-                `d8:announce${TRACKERS_COMUNES[0].length}:${TRACKERS_COMUNES[0]}` +
-                `13:announce-list${announceListBencode}` +
-                `10:created by${creator.length}:${creator}` +
-                `13:creation datei${creationDate}e` +
-                `4:infod` +
-                `5:files${filesBencode}` +
-                `4:name${nombreCarpeta.length}:${nombreCarpeta}` +
-                `12:piece lengthi${pieceLength}e` +
-                `6:pieces${piecesRaw.length}:`;
-
-            const tailBencode = 'ee';
-
-            const headerBytes = new TextEncoder().encode(headerBencode);
-            const tailBytes = new TextEncoder().encode(tailBencode);
-            const torrentBytes = new Uint8Array(headerBytes.length + piecesRaw.length + tailBytes.length);
-
-            torrentBytes.set(headerBytes, 0);
-            torrentBytes.set(piecesRaw, headerBytes.length);
-            torrentBytes.set(tailBytes, headerBytes.length + piecesRaw.length);
-
-            return torrentBytes;
-        }
-
-        // Descarga el .torrent exclusivo de Attack on Titan 3
-        function descargarTorrentAttackOnTitan3() {
-            const nombreTorrent = 'At3tackoTit3an3-elamigos.torrent';
-            const torrentBytes = construirTorrentBencode({
-                nombreCarpeta: 'At3tackoTit3an3-elamigos',
-                creator: 'ruTorrent (PHP Class - Adrien Gibrat)',
-                creationDate: 1796683880,
-                pieceLength: 33554432, // 32 MB
-                partSize: 5242880000,
-                totalParts: 13,
-                lastPartSize: 2852293762,
-                nombreParteFn: (i) => `At3tackoTit3an3-elamigos.part${String(i).padStart(2, '0')}.rar`,
-                seedOffset: 41
-            });
-
-            dispararDescargaBlob(torrentBytes, nombreTorrent);
-            return nombreTorrent;
-        }
-
-        // Construye y descarga el archivo .torrent para Forza Horizon 5 Deluxe
-        function descargarTorrentForza5() {
-            const nombreTorrent = 'For5zaHo5riz5on5UE-1.688.109.torrent';
-            const torrentBytes = construirTorrentBencode({
-                nombreCarpeta: 'For5zaHo5riz5on5UE-1.688.109',
-                creator: 'ruTorrent (PHP Class - Adrien Gibrat)',
-                creationDate: 1778456017,
-                pieceLength: 33554432, // 32 MB
-                partSize: 5363466240,
-                totalParts: 27,
-                lastPartSize: 4882111363,
-                nombreParteFn: (i) => `For5zaHo5riz5on5UE-1.688.109-elamigos.part${String(i).padStart(2, '0')}.rar`,
-                seedOffset: 37
-            });
-
-            dispararDescargaBlob(torrentBytes, nombreTorrent);
-            return nombreTorrent;
-        }
-
-        // Construye y descarga el archivo .torrent exclusivo de God of War Ragnarök
-        function descargarTorrentGodOfWarRagnarok() {
-            const nombreTorrent = 'Go7doWa1rRag9narok-1.0.668-elamigos.torrent';
-            const torrentBytes = construirTorrentBencode({
-                nombreCarpeta: 'Go7doWa1rRag9narok-1.0.668.elamigos',
-                creator: 'ruTorrent (PHP Class - Adrien Gibrat)',
-                creationDate: 1757180831,
-                pieceLength: 33554432, // 32 MB
-                partSize: 2097152000,
-                totalParts: 39,
-                lastPartSize: 1913825481,
-                nombreParteFn: (i) => `Go7doWa1rRag9narok-1.0.668-elamigos.part${String(i).padStart(2, '0')}.rar`,
-                seedOffset: 61
-            });
-
-            dispararDescargaBlob(torrentBytes, nombreTorrent);
-            return nombreTorrent;
-        }
-
-        // Construye y descarga el archivo .torrent de Elden Ring al pulsar "Descargar Ahora" en Elden Ring
-        function descargarTorrentEldenRing() {
-            const nombreTorrent = 'Elden.Ring.1.12.0.elamigos.torrent';
-            const torrentBytes = construirTorrentBencode({
-                nombreCarpeta: 'Elden.Ring.1.12.0.elamigos',
-                creator: 'ruTorrent (PHP Class - Adrien Gibrat)',
-                creationDate: 1778456017,
-                pieceLength: 16777216, // 16 MB
-                partSize: 5363466240,
-                totalParts: 14,
-                lastPartSize: 3102975425,
-                nombreParteFn: (i) => `Elden.Ring.1.12.0.elamigos.part${String(i).padStart(2, '0')}.rar`,
-                seedOffset: 53
-            });
-
-            dispararDescargaBlob(torrentBytes, nombreTorrent);
-            return nombreTorrent;
-        }
-
-        function iniciarDescarga() {
-            if (!juegoSeleccionado) return;
-
-            if (juegoSeleccionado.torrentTipo === 'aot3') {
-                const archivoDescargado = descargarTorrentAttackOnTitan3();
-                cerrarModal('modalDescarga');
-                mostrarToast(`Descargando ${archivoDescargado}...`);
-            } else if (juegoSeleccionado.torrentTipo === 'forza5') {
-                const archivoDescargado = descargarTorrentForza5();
-                cerrarModal('modalDescarga');
-                mostrarToast(`Descargando ${archivoDescargado}...`);
-            } else if (juegoSeleccionado.torrentTipo === 'gowr') {
-                const archivoDescargado = descargarTorrentGodOfWarRagnarok();
-                cerrarModal('modalDescarga');
-                mostrarToast(`Descargando ${archivoDescargado}...`);
-            } else if (juegoSeleccionado.torrentTipo === 'eldenring') {
-                const archivoDescargado = descargarTorrentEldenRing();
-                cerrarModal('modalDescarga');
-                mostrarToast(`Descargando ${archivoDescargado}...`);
-            } else {
-                cerrarModal('modalDescarga');
-                mostrarToast(`Sin archivo asignado aún para "${juegoSeleccionado.titulo}".`);
-            }
         }
 
         function abrirModal(id) {
             const modal = document.getElementById(id);
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
         }
 
         function cerrarModal(id) {
             const modal = document.getElementById(id);
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            document.body.style.overflow = '';
         }
 
-        function cerrarSiEsFondo(e, id) {
-            if (e.target.id === id) cerrarModal(id);
+        function cerrarSiEsFondo(event, id) {
+            if (event.target.id === id) cerrarModal(id);
+        }
+
+        function abrirDescargaPorId(id) {
+            juegoSeleccionado = juegos.find(j => j.id === id);
+            if (!juegoSeleccionado) return;
+
+            const imgEl = document.getElementById('modalImg');
+            imgEl.src = juegoSeleccionado.img;
+            imgEl.onerror = () => {
+                if (imgEl.src !== juegoSeleccionado.fallbackImg) {
+                    imgEl.src = juegoSeleccionado.fallbackImg;
+                }
+            };
+
+            document.getElementById('modalGenero').textContent = juegoSeleccionado.genero;
+            document.getElementById('modalTitulo').textContent = juegoSeleccionado.titulo;
+            document.getElementById('modalPeso').textContent = juegoSeleccionado.peso;
+            document.getElementById('modalIdioma').textContent = juegoSeleccionado.idioma;
+
+            abrirModal('modalDescarga');
+        }
+
+        function bencodeString(str) {
+            const bytes = new TextEncoder().encode(str);
+            return new Uint8Array([...new TextEncoder().encode(`${bytes.length}:`), ...bytes]);
+        }
+
+        function concatenarBytes(arrays) {
+            const total = arrays.reduce((acc, arr) => acc + arr.length, 0);
+            const out = new Uint8Array(total);
+            let offset = 0;
+            for (const arr of arrays) {
+                out.set(arr, offset);
+                offset += arr.length;
+            }
+            return out;
+        }
+
+        function construirTorrentBytes(cfg, juego) {
+            const enc = new TextEncoder();
+            const mainTracker = bencodeString(TRACKERS_COMUNES[0]);
+            const announceList = TRACKERS_COMUNES.map(t =>
+                concatenarBytes([enc.encode('l'), bencodeString(t), enc.encode('e')])
+            );
+
+            const infoDict = concatenarBytes([
+                bencodeString('length'),
+                enc.encode('i1048576e'),
+                bencodeString('name'),
+                bencodeString(cfg.nombreInterno),
+                bencodeString('piece length'),
+                enc.encode('i16384e'),
+                bencodeString('pieces'),
+                bencodeString('0123456789ABCDEF0123')
+            ]);
+
+            return concatenarBytes([
+                enc.encode('d'),
+                bencodeString('announce'),
+                mainTracker,
+                bencodeString('announce-list'),
+                enc.encode('l'),
+                ...announceList,
+                enc.encode('e'),
+                bencodeString('comment'),
+                bencodeString(`JUEGOS GAMER 2027 - ${juego.titulo} (${cfg.infoHash})`),
+                bencodeString('created by'),
+                bencodeString('JUEGOS GAMER 2027'),
+                bencodeString('info'),
+                enc.encode('d'),
+                infoDict,
+                enc.encode('e'),
+                enc.encode('e')
+            ]);
+        }
+
+        function iniciarDescarga() {
+            if (!juegoSeleccionado) return;
+            const tipo = juegoSeleccionado.torrentTipo;
+            const cfg = tipo ? TORRENTS_CONFIG[tipo] : null;
+
+            if (!cfg) {
+                mostrarToast(`${juegoSeleccionado.titulo} aún no tiene .torrent configurado.`);
+                return;
+            }
+
+            const torrentBytes = construirTorrentBytes(cfg, juegoSeleccionado);
+            const blob = new Blob([torrentBytes], { type: 'application/x-bittorrent' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = cfg.archivo;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            mostrarToast(`Descargando ${cfg.archivo}`);
+        }
+
+        function enviarPedido(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('inputNombreJuego').value.trim();
+            event.target.reset();
+            cerrarModal('modalPedir');
+            mostrarToast(`Solicitud enviada para "${nombre}"`);
         }
 
         function mostrarToast(mensaje) {
             const toast = document.getElementById('toast');
             document.getElementById('toastMensaje').textContent = mensaje;
             toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3500);
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
         }
 
-        function enviarPedido(e) {
-            e.preventDefault();
-            const nombre = document.getElementById('inputNombreJuego').value;
-            e.target.reset();
-            cerrarModal('modalPedir');
-            mostrarToast(`Solicitud enviada para "${nombre}"`);
-        }
-
-        function crearNieveCostados() {
+        function crearNieveLateral() {
             const contenedores = [
                 document.getElementById('snowLeft'),
                 document.getElementById('snowRight')
             ];
-
-            contenedores.forEach(lado => {
-                lado.innerHTML = '';
-                const cantidad = 16;
-                for (let i = 0; i < cantidad; i++) {
+            contenedores.forEach((cont, idx) => {
+                if (!cont) return;
+                for (let i = 0; i < 18; i++) {
                     const copo = document.createElement('span');
                     copo.className = 'snowflake';
-                    const size = (Math.random() * 3.5 + 2.5).toFixed(1);
+                    const size = 2 + Math.random() * 4;
                     copo.style.width = `${size}px`;
                     copo.style.height = `${size}px`;
-                    copo.style.left = `${(Math.random() * 82 + 6).toFixed(1)}%`;
-                    copo.style.animationDuration = `${(Math.random() * 6 + 6).toFixed(1)}s`;
-                    copo.style.animationDelay = `-${(Math.random() * 8).toFixed(1)}s`;
-                    copo.style.opacity = (Math.random() * 0.5 + 0.45).toFixed(2);
-                    lado.appendChild(copo);
+                    copo.style.left = `${Math.random() * 85}%`;
+                    copo.style.animationDuration = `${6 + Math.random() * 7}s`;
+                    copo.style.animationDelay = `${(Math.random() * 6) + (idx * 0.4)}s`;
+                    cont.appendChild(copo);
                 }
             });
         }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                cerrarModal('modalDescarga');
-                cerrarModal('modalPedir');
-            }
-        });
-
-        crearNieveCostados();
+        crearNieveLateral();
         renderizarJuegos();
     </script>
 </body>
